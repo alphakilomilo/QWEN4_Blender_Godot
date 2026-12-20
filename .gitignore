@@ -1,0 +1,44 @@
+# ---- Blender ----
+*.blend1
+*.blend1.bak
+auto_save/*.blend*
+
+# ---- Godot ----
+# import cache: regenerated on first open, ~400 MB
+godot/.godot/
+
+# ---- pipeline build output ----
+# everything under godot/assets/ is produced by export_godot.py from
+# metro_sequence.blend; committing it would add ~410 MB for no benefit
+godot/assets/
+
+# rendered frame sequences
+godot_frames/
+seq_frames/
+*_frames/
+
+# encoded video
+metro_sequence.mp4
+metro_final*.mp4
+*.mp4
+
+# mixed audio bed (produced by audio_build.py)
+metro_audio.wav
+
+# ---- python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# ---- os / editor ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# ---- logs ----
+logs/
+*.log

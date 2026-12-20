@@ -1,0 +1,22 @@
+# Normalise line endings so the repo does not churn between CRLF and LF
+# depending on which OS a contributor has git configured for.
+* text=auto eol=lf
+
+# The Blender scene is a binary container -- never touch it.
+*.blend binary
+
+# Media: binary, and excluded from diffs/language stats.
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.wav  binary
+*.ogg  binary
+*.mp3  binary
+*.mp4  binary
+*.glb  binary
+
+# These are documentation, not source; keep them out of language stats so the
+# repo's language bar reflects the actual code.
+*.md   linguist-documentation
+LICENSE linguist-documentation
+CREDITS.md linguist-documentation

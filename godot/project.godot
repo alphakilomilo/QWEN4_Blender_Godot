@@ -1,0 +1,30 @@
+; Engine configuration file.
+; Metro Sequence -- Godot realtime port (2026-12-19).
+; Generated alongside scripts/main.gd; open this project in Godot 4.7+ or
+; run the capture bats in SC\.
+
+config_version=5
+
+[application]
+
+config/name="Metro Sequence (Godot port)"
+run/main_scene="res://scenes/metro_main.tscn"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/window_width_override=1920
+window/size/window_height_override=1080
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
+
+; --- shadow passes (2026-12-19) ---
+; Backface culling inside the shadow pass drops the faces of a THIN shell that
+; face the light. The train skin is only 0.06 m, so a culled far face leaves the
+; shadow map with a hole and outside light leaks through an otherwise sealed
+; body -- the reported "tunnel lights shining brightly through side walls".
+; Render both faces into the shadow map instead.
+rendering/lights_and_shadows/shadows/caster_backface_culling=false
